@@ -18,6 +18,33 @@ const state = {
   filter: "",
 };
 
+const PICK_STORAGE_KEY = "freemodel-atlas-pick";
+
+function loadPick() {
+  try {
+    const raw = localStorage.getItem(PICK_STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved.id === "string" && findModel(saved.id)) {
+      state.pick = saved;
+    }
+  } catch {
+    // Corrupt or unavailable storage: start with no pick.
+  }
+}
+
+function storePick() {
+  try {
+    if (state.pick) {
+      localStorage.setItem(PICK_STORAGE_KEY, JSON.stringify(state.pick));
+    } else {
+      localStorage.removeItem(PICK_STORAGE_KEY);
+    }
+  } catch {
+    // Storage unavailable (e.g. private mode): pick still works in memory.
+  }
+}
+
 function bump() {
   state.version += 1;
 }
@@ -164,6 +191,7 @@ const page = {
       return { ok: false, reason: `No free model with id "${id}" is in this catalog.`, field: "id" };
     }
     state.pick = { id: m.id, provider: m.provider, saved_at: new Date().toISOString() };
+    storePick();
     bump();
     renderPick();
     return { ok: true, pick: state.pick, version: state.version };
@@ -175,6 +203,7 @@ const page = {
     }
     const cleared = state.pick;
     state.pick = null;
+    storePick();
     bump();
     renderPick();
     return { ok: true, cleared, version: state.version };
@@ -233,6 +262,7 @@ function renderZen() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  loadPick();
   renderCatalog("");
   renderPick();
   renderZen();
