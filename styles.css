@@ -1,0 +1,118 @@
+:root {
+  --ink: #111827;
+  --muted: #4b5563;
+  --line: #d1d5db;
+  --accent: #1d4ed8;
+  --accent-soft: #dbeafe;
+  --card: #ffffff;
+  --page: #f9fafb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  line-height: 1.55;
+}
+
+.site-header {
+  background: var(--accent);
+  color: #ffffff;
+  padding: 2rem 1.25rem;
+}
+
+.site-header h1 { margin: 0 0 0.25rem; font-size: 2rem; }
+.site-header .tagline { margin: 0; opacity: 0.92; }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+section { margin-bottom: 2.5rem; }
+
+h2 { font-size: 1.35rem; margin: 0 0 0.5rem; }
+
+p { margin: 0.4rem 0; }
+p.muted, .model-meta, .model-note { color: var(--muted); }
+
+label { display: block; font-weight: 600; margin: 0.75rem 0 0.25rem; }
+
+input[type="search"] {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover { background: #1e40af; }
+
+#clear-pick {
+  background: #fff;
+  color: var(--accent);
+}
+
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.model-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.model-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  word-break: break-all;
+}
+
+.model-card .model-meta { font-size: 0.85rem; margin: 0.2rem 0; }
+.model-card .model-tags { font-size: 0.85rem; margin: 0.2rem 0; }
+.model-card .model-note { font-size: 0.85rem; margin: 0.2rem 0 0.75rem; }
+.model-card button { font-size: 0.9rem; padding: 0.4rem 0.7rem; }
+
+#my-pick { font-weight: 600; }
+
+.assistant {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.assistant-note { color: var(--muted); font-size: 0.9rem; }
+
+#assistant-status { font-size: 0.9rem; color: var(--muted); }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1rem 1.25rem 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+a { color: var(--accent); }

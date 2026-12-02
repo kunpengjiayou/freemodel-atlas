@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "freemodel_atlas"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

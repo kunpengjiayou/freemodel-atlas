@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeModel Atlas — find a free AI model that fits your task</title>
+<meta name="description" content="An open agentic website that lists free AI models costing $0, recommends one for your task, and saves your pick. Built for the Open Agentic Web Challenge 2027.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="js/app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <h1>FreeModel Atlas</h1>
+  <p class="tagline">Every AI model here costs $0. Ask the assistant which one fits your task.</p>
+</header>
+
+<main>
+  <section aria-labelledby="catalog-heading">
+    <h2 id="catalog-heading">Free models <span id="model-count"></span></h2>
+    <p>Catalog snapshot dated <span id="snapshot-date"></span>. Free models change daily; this list is a snapshot, not a promise that a model stays free. All prices below are $0 for prompt and completion in the OpenRouter catalog on that date.</p>
+    <label for="model-filter">Filter by capability</label>
+    <input id="model-filter" type="search" placeholder="Try: reasoning, vision, fast, long context">
+    <div id="model-grid" class="model-grid"></div>
+  </section>
+
+  <section aria-labelledby="pick-heading">
+    <h2 id="pick-heading">My pick</h2>
+    <p id="my-pick">No pick saved yet. Ask the assistant for a recommendation, or pick a card below.</p>
+    <button id="clear-pick" type="button">Clear my pick</button>
+  </section>
+
+  <section aria-labelledby="zen-heading">
+    <h2 id="zen-heading">Also free, but OpenCode only</h2>
+    <p>OpenCode Zen free models cost $0 too, but the Zen docs say they only work inside the OpenCode client, so this site's router cannot call them:</p>
+    <p id="zen-list"></p>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Atlas</h2>
+    <p>Atlas finds a free model for your task, compares free models, and saves your pick on this page.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. This site cannot run a prompt on a catalog model for you, create API keys, or guarantee a model stays free.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-heading">
+    <h2 id="how-heading">How this site works</h2>
+    <p>FreeModel Atlas is an open agentic website. It publishes an agent network (<a href="agent-manifest.json">agent-manifest.json</a>) that any browser runtime on the open agentic web can load and run. The assistant runs in your browser: by default it uses the site's free router (Pollinations, no key needed, one request at a time per IP, at least 45 seconds apart), and you can switch to your own OpenRouter key in AI model settings. The network definition is <a href="freemodel_atlas.network.json">freemodel_atlas.network.json</a>. Source code is on <a href="https://github.com/kunpengjiayou/freemodel-atlas">GitHub</a>, Apache 2.0.</p>
+  </section>
+</main>
+
+<footer>
+  <p>FreeModel Atlas — built for the Open Agentic Web Challenge 2027. Open source, Apache 2.0.</p>
+</footer>
+</body>
+</html>
